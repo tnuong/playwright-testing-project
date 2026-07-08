@@ -45,18 +45,12 @@ export interface PlaywrightEnvironment {
 
 // Test modals
 export interface UserData {
-  firstName: string;
-  lastName: string;
-  address: string;
-  email: string;
-  phone: string;
-  gender: string;
-  hobby: string[];
-  language: string;
-  skill: string;
-  country: string;
-  year: string;
-  month: string;
-  day: string;
-  password: string;
+    username: string;
+    password: string;
+
+}
+export interface EmployeeData {
+    firstName: string;
+    lastName: string;
+    fullName: string;
 }

@@ -1,11 +1,14 @@
 import { Page, Locator } from "@playwright/test";
+
 export class LeftMenu {
     readonly page: Page;
-    // ===== LOCATORS =====
+
     readonly pimMenuItem: Locator;
+    readonly leaveMenuItem: Locator;
 
     constructor(page: Page) {
         this.page = page;
-        this.pimMenuItem = page.getByRole('link', { name: 'PIM' });
+        this.pimMenuItem = page.getByRole('link', { name: 'PIM', exact: true });
+        this.leaveMenuItem = page.locator('.oxd-main-menu-item').filter({ hasText: 'Leave' });
     }
 }

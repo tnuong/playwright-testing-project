@@ -17,7 +17,6 @@ export class LoginPage {
     readonly resetPasswordEmailInput: Locator;
     readonly resetPasswordSuccessMessage: Locator;
     readonly errorResetPasswordMessage: Locator;
-    
 
     constructor(page: Page) {
         this.page = page;
@@ -27,7 +26,7 @@ export class LoginPage {
         this.forgotPasswordLink = page.getByText('Forgot your password?');
         this.requiredErrorMessages = page.getByText('Required');
         this.invalidCredentialsError = page.getByText('Invalid credentials');
-        this.listItemButton = page.getByRole('listitem').filter({ hasText: 'Wesley Souza' }).locator('i')
+        this.listItemButton = page.locator('.oxd-userdropdown-tab'); // ← đã sửa
         this.logoutButton = page.getByRole('menuitem', { name: 'Logout' });
         this.resetPasswordButton = page.getByRole('button', { name: 'Reset Password' });
         this.resetPasswordEmailInput = page.getByPlaceholder('Username');
@@ -57,26 +56,22 @@ export class LoginPage {
         await this.fillPassword(password);
         await this.clickLogin();
     }
+
     async clickListItemButton() {
         await this.listItemButton.click();
     }
-    // ===== LOGOUT =====
+
     async clickLogout() {
         await this.logoutButton.click();
     }
-//===== RESET PASSWORD =====
-    async clickResetPassword(REGISTERED_EMAIL: string) {
-        await this.resetPasswordButton.click();
-        await this.resetPasswordEmailInput.fill(REGISTERED_EMAIL);
-    }
-    // async isResetSuccessMessageVisible() {
-    //  return await this.resetPasswordSuccessMessage.isVisible();
 
-    // }
-   
+    async clickResetPassword(email: string) {
+        await this.resetPasswordEmailInput.fill(email);
+        await this.resetPasswordButton.click();
+    }
+
     // ===== ASSERT HELPERS =====
     getRequiredError(index: number): Locator {
         return this.requiredErrorMessages.nth(index);
     }
-    
 }
