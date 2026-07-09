@@ -41,7 +41,9 @@ readonly emergencyContactHomeTelephoneInput: Locator;
 readonly emergencyContactMobileInput: Locator;
 readonly emergencyContactWorkTelephoneInput: Locator;
 readonly emergencyContactSaveButton: Locator;
-
+readonly confirmDeleteButton: Locator;
+readonly confirmDeleteDialog: Locator;
+readonly confirmDeleteDialogTitle: Locator;
 
 
 
@@ -82,7 +84,9 @@ constructor(page: Page) {
     this.emergencyContactMobileInput = page.locator('//label[normalize-space()="Mobile"]/following::input[1]');
     this.emergencyContactWorkTelephoneInput = page.locator('//label[normalize-space()="Work Telephone"]/following::input[1]');
     this.emergencyContactSaveButton = page.getByRole('button', { name: 'Save' });
-
+    this.confirmDeleteButton = page.getByRole('button', { name: 'Yes, Delete' });
+    this.confirmDeleteDialog = page.getByRole('dialog');
+    this.confirmDeleteDialogTitle = page.getByText('Are you Sure?');
 
 
   }
@@ -193,4 +197,18 @@ async fillEmergencyContactWorkTelephone(workTelephone: string) {
 async clickEmergencyContactSaveButton() {
     await this.emergencyContactSaveButton.click();
 }
+getEmployeeByName(name: string): Locator {
+    return this.page.locator('.oxd-table-row').filter({ hasText: name });
+}
+
+getEmployeeNameText(name: string): Locator {
+    return this.page.getByText(name);
+}
+
+async clickConfirmDelete(): Promise<void> {
+    await this.confirmDeleteButton.click();
+}
+    getEmergencyContactByName(name: string): Locator {
+        return this.page.locator('.oxd-table-row').filter({ hasText: name });
+    }
 }

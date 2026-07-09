@@ -1,190 +1,187 @@
-import { Page, Locator } from '@playwright/test';
+import { Page, Locator, expect } from '@playwright/test'; // ✅ import đúng chỗ
 
 export class BasePage {
-  readonly page: Page;
+    readonly page: Page;
 
-  constructor(page: Page) {
-    this.page = page;
-  }
+    constructor(page: Page) {
+        this.page = page;
+    }
 
-  // ===== ELEMENT =====
-  protected locator(selector: string): Locator {
-    return this.page.locator(selector);
-  }
+    // ===== ELEMENT =====
+    protected locator(selector: string): Locator {
+        return this.page.locator(selector);
+    }
 
-  // ===== ACTIONS =====
-  async click(locator: Locator): Promise<void> {
-    await locator.click();
-  }
+    // ===== ACTIONS =====
+    async click(locator: Locator): Promise<void> {
+        await locator.click();
+    }
 
-  async enterText(locator: Locator, value: string): Promise<void> {
-    await locator.fill(value);
-  }
+    async enterText(locator: Locator, value: string): Promise<void> {
+        await locator.fill(value);
+    }
 
-  async clearAndEnterText(locator: Locator, value: string): Promise<void> {
-    await locator.clear();
-    await locator.fill(value);
-  }
+    async clearAndEnterText(locator: Locator, value: string): Promise<void> {
+        await locator.clear();
+        await locator.fill(value);
+    }
 
-  async selectByText(locator: Locator, text: string): Promise<void> {
-    await locator.selectOption({ label: text });
-  }
+    async selectByText(locator: Locator, text: string): Promise<void> {
+        await locator.selectOption({ label: text });
+    }
 
-  async selectByValue(locator: Locator, value: string): Promise<void> {
-    await locator.selectOption({ value });
-  }
+    async selectByValue(locator: Locator, value: string): Promise<void> {
+        await locator.selectOption({ value });
+    }
 
-  async selectByIndex(locator: Locator, index: number): Promise<void> {
-    await locator.selectOption({ index });
-  }
+    async selectByIndex(locator: Locator, index: number): Promise<void> {
+        await locator.selectOption({ index });
+    }
 
-  async uploadFile(locator: Locator, filePath: string): Promise<void> {
-    await locator.setInputFiles(filePath);
-  }
+    async uploadFile(locator: Locator, filePath: string): Promise<void> {
+        await locator.setInputFiles(filePath);
+    }
 
-  async hover(locator: Locator): Promise<void> {
-    await locator.hover();
-  }
+    async hover(locator: Locator): Promise<void> {
+        await locator.hover();
+    }
 
-  async doubleClick(locator: Locator): Promise<void> {
-    await locator.dblclick();
-  }
+    async doubleClick(locator: Locator): Promise<void> {
+        await locator.dblclick();
+    }
 
-  async rightClick(locator: Locator): Promise<void> {
-    await locator.click({ button: 'right' });
-  }
+    async rightClick(locator: Locator): Promise<void> {
+        await locator.click({ button: 'right' });
+    }
 
-  async check(locator: Locator): Promise<void> {
-    await locator.check();
-  }
+    async check(locator: Locator): Promise<void> {
+        await locator.check();
+    }
 
-  async uncheck(locator: Locator): Promise<void> {
-    await locator.uncheck();
-  }
+    async uncheck(locator: Locator): Promise<void> {
+        await locator.uncheck();
+    }
 
-  async clickButtonByName(buttonName: string): Promise<void> {
-    const buttonLocator = this.page.locator(`//button[text()='${buttonName}']`);
-    await buttonLocator.click();
-  }
-  // ===== KEYBOARD =====
-  async pressKey(locator: Locator, key: string): Promise<void> {
-    await locator.press(key);
-  }
+    async clickButtonByName(buttonName: string): Promise<void> {
+        // ✅ dùng getByRole thay vì XPath
+        await this.page.getByRole('button', { name: buttonName }).click();
+    }
 
-  async pressEnter(locator: Locator): Promise<void> {
-    await locator.press('Enter');
-  }
+    // ===== KEYBOARD =====
+    async pressKey(locator: Locator, key: string): Promise<void> {
+        await locator.press(key);
+    }
 
-  async pressTab(locator: Locator): Promise<void> {
-    await locator.press('Tab');
-  }
+    async pressEnter(locator: Locator): Promise<void> {
+        await locator.press('Enter');
+    }
 
-  // ===== GETTERS =====
-  async getText(locator: Locator): Promise<string> {
-    return (await locator.textContent()) ?? '';
-  }
+    async pressTab(locator: Locator): Promise<void> {
+        await locator.press('Tab');
+    }
 
-  async getValue(locator: Locator): Promise<string> {
-    return await locator.inputValue();
-  }
+    // ===== GETTERS =====
+    async getText(locator: Locator): Promise<string> {
+        return (await locator.textContent()) ?? '';
+    }
 
-  async getAttribute(locator: Locator, attribute: string): Promise<string | null> {
-    return await locator.getAttribute(attribute);
-  }
+    async getValue(locator: Locator): Promise<string> {
+        return await locator.inputValue();
+    }
 
-  // ===== STATE =====
-  async isVisible(locator: Locator): Promise<boolean> {
-    return await locator.isVisible();
-  }
+    async getAttribute(locator: Locator, attribute: string): Promise<string | null> {
+        return await locator.getAttribute(attribute);
+    }
 
-  async isEnabled(locator: Locator): Promise<boolean> {
-    return await locator.isEnabled();
-  }
+    // ===== STATE =====
+    async isVisible(locator: Locator): Promise<boolean> {
+        return await locator.isVisible();
+    }
 
-  async isChecked(locator: Locator): Promise<boolean> {
-    return await locator.isChecked();
-  }
+    async isEnabled(locator: Locator): Promise<boolean> {
+        return await locator.isEnabled();
+    }
 
-  // ===== WAIT =====
-  async waitForVisible(locator: Locator, timeout = 5000): Promise<void> {
-    await locator.waitFor({ state: 'visible', timeout });
-  }
+    async isChecked(locator: Locator): Promise<boolean> {
+        return await locator.isChecked();
+    }
 
-  async waitForHidden(locator: Locator, timeout = 5000): Promise<void> {
-    await locator.waitFor({ state: 'hidden', timeout });
-  }
+    // ===== WAIT =====
+    async waitForVisible(locator: Locator, timeout = 5000): Promise<void> {
+        await locator.waitFor({ state: 'visible', timeout });
+    }
 
-  async waitForEnabled(locator: Locator, timeout = 5000): Promise<void> {
-    await expect(locator).toBeEnabled({ timeout });
-  }
+    async waitForHidden(locator: Locator, timeout = 5000): Promise<void> {
+        await locator.waitFor({ state: 'hidden', timeout });
+    }
 
-  // ===== NAVIGATION =====
-  async navigateTo(url: string): Promise<void> {
-    await this.page.goto(url);
-  }
+    async waitForEnabled(locator: Locator, timeout = 5000): Promise<void> {
+        await expect(locator).toBeEnabled({ timeout });
+    }
 
-  async getTitle(): Promise<string> {
-    return await this.page.title();
-  }
+    // ===== NAVIGATION =====
+    async navigateTo(url: string): Promise<void> {
+        await this.page.goto(url);
+    }
 
-  async getCurrentUrl(): Promise<string> {
-    return this.page.url();
-  }
+    async getTitle(): Promise<string> {
+        return await this.page.title();
+    }
 
-  async reload(): Promise<void> {
-    await this.page.reload();
-  }
+    async getCurrentUrl(): Promise<string> {
+        return this.page.url();
+    }
 
-  async goBack(): Promise<void> {
-    await this.page.goBack();
-  }
+    async reload(): Promise<void> {
+        await this.page.reload();
+    }
 
-  // ===== SCROLL =====
-  async scrollIntoView(locator: Locator): Promise<void> {
-    await locator.scrollIntoViewIfNeeded();
-  }
+    async goBack(): Promise<void> {
+        await this.page.goBack();
+    }
 
-  async scrollToTop(): Promise<void> {
-    await this.page.keyboard.press('Control+Home');
-  }
+    // ===== SCROLL =====
+    async scrollIntoView(locator: Locator): Promise<void> {
+        await locator.scrollIntoViewIfNeeded();
+    }
 
-  async scrollToBottom(): Promise<void> {
-    await this.page.keyboard.press('Control+End');
-  }
+    async scrollToTop(): Promise<void> {
+        await this.page.keyboard.press('Control+Home');
+    }
 
-  // ===== ALERT / DIALOG =====
-  async acceptDialog(): Promise<void> {
-    this.page.once('dialog', (dialog) => dialog.accept());
-  }
+    async scrollToBottom(): Promise<void> {
+        await this.page.keyboard.press('Control+End');
+    }
 
-  async dismissDialog(): Promise<void> {
-    this.page.once('dialog', (dialog) => dialog.dismiss());
-  }
+    // ===== ALERT / DIALOG =====
+    async acceptDialog(): Promise<void> {
+        this.page.once('dialog', (dialog) => dialog.accept());
+    }
 
-  async getDialogMessage(): Promise<string> {
-    return new Promise((resolve) => {
-      this.page.once('dialog', (dialog) => {
-        resolve(dialog.message());
-        dialog.dismiss();
-      });
-    });
-  }
+    async dismissDialog(): Promise<void> {
+        this.page.once('dialog', (dialog) => dialog.dismiss());
+    }
 
-  // ===== IFRAME =====
-  getFrameLocator(frameSelector: string) {
-    return this.page.frameLocator(frameSelector);
-  }
+    async getDialogMessage(): Promise<string> {
+        return new Promise((resolve) => {
+            this.page.once('dialog', (dialog) => {
+                resolve(dialog.message());
+                dialog.dismiss();
+            });
+        });
+    }
+
+    // ===== IFRAME =====
+    getFrameLocator(frameSelector: string) {
+        return this.page.frameLocator(frameSelector);
+    }
+
+    // ===== SCREENSHOT =====
+    async takeScreenshot(path?: string): Promise<Buffer> {
+        return await this.page.screenshot({ path, fullPage: true });
+    }
+
+    async takeElementScreenshot(locator: Locator, path?: string): Promise<Buffer> {
+        return await locator.screenshot({ path });
+    }
 }
-
-//   // ===== SCREENSHOT =====
-//   async takeScreenshot(path?: string): Promise<Buffer> {
-//     return await this.page.screenshot({ path, fullPage: true });
-//   }
-
-//   async takeElementScreenshot(locator: Locator, path?: string): Promise<Buffer> {
-//     return await locator.screenshot({ path });
-//   }
-// }
-
-// import at top of file when using waitForEnabled
-import { expect } from '@playwright/test';

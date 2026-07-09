@@ -25,7 +25,7 @@ function generateEmployeeName(prefix = 'Test') {
 }
 
 /**
- * Gộp thao tác thêm mới 1 nhân viên + verify thông báo thành công.
+ 
  * Dùng chung cho các test case cần có sẵn 1 nhân viên trước khi thao tác tiếp
  * (search, edit, delete...), thay vì copy-paste 4-5 bước giống nhau.
  */
@@ -59,23 +59,23 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-01: cố ý dùng dữ liệu cố định vì đây là case kiểm tra luồng "happy path" cơ bản
-    test('TC-01: Add a new employee with all required fields @smoke', async () => {
+    test('TC-01: Add a new employee with all required fields @high @positive @mandatory @smoke', async () => {
         await test.step('Step 1: Navigate to PIM page', async () => {
             await leftMenu.pimMenuItem.click();
             await expect(page).toHaveURL(/pim/);
         });
 
-        await test.step('Step 2-4: Add employee', async () => {
+        await test.step('Step 2: Add employee', async () => {
             await addNewEmployee('John', 'Doe');
         });
 
-        await test.step('Step 5: Verify success message is displayed', async () => {
+        await test.step('Step 3: Verify success message is displayed', async () => {
             await expect(pimPage.messageSuccess).toBeVisible();
         });
     });
 
-    // TC-02: Add employee without first name (negative case, để trống là chủ đích)
-    test('TC-02: Add a new employee without first name @regression', async () => {
+    // TC-02: Add employee without first name 
+    test('TC-02: Add a new employee without first name @high @negative @mandatory @regression', async () => {
         await test.step('Step 1: Navigate to PIM page', async () => {
             await leftMenu.pimMenuItem.click();
             await expect(page).toHaveURL(/pim/);
@@ -100,7 +100,7 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-03: Search for an employee by exact name
-    test('TC-03: Search for an employee by exact name @regression', async () => {
+    test('TC-03: Search for an employee by exact name @ high @positive @mandatory @regression', async () => {
         const { firstName, lastName, fullName } = generateEmployeeName();
 
         await test.step('Step 1: Navigate to PIM page', async () => {
@@ -127,7 +127,7 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-04: Search for an employee by partial name
-    test('TC-04: Search for an employee by partial name @regression', async () => {
+    test('TC-04: Search for an employee by partial name @medium @functional @bonus @regression', async () => {
         const { firstName, lastName, fullName } = generateEmployeeName();
         const partialName = firstName.substring(0, 4);
 
@@ -155,7 +155,7 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-05: Search employee with non-existent name
-    test('TC-05: Search employee with non-existent name @regression', async () => {
+    test('TC-05: Search employee with non-existent name @medium @negative @bonus @regression', async () => {
         await test.step('Step 1: Navigate to PIM page', async () => {
             await leftMenu.pimMenuItem.click();
             await expect(page).toHaveURL(/pim/);
@@ -176,7 +176,7 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-PIM-06: Edit employee job title and save
-    test('TC-PIM-06: Edit employee job title and save @regression @high @mandatory', async () => {
+    test('TC-PIM-06: Edit employee job title and save @high @positive @mandatory @regression', async () => {
         const { firstName, lastName, fullName } = generateEmployeeName();
 
         await test.step('Step 1: Navigate to PIM page', async () => {
@@ -221,7 +221,7 @@ test.describe('PIM - Personal Information Management', () => {
     });
 
     // TC-PIM-07: Delete an employee
-    test('TC-PIM-07: Delete an employee @regression @high @mandatory', async () => {
+    test('TC-PIM-07: Delete an employee  @high @functional @regression @mandatory', async () => {
         const { firstName, lastName, fullName } = generateEmployeeName();
 
         await test.step('Step 1: Navigate to PIM page', async () => {
@@ -242,23 +242,21 @@ test.describe('PIM - Personal Information Management', () => {
             await pimPage.clickSearchButton();
         });
 
-        await test.step('Step 5: Verify employee appears in list', async () => {
-            await expect(
-                page.locator('.oxd-table-row').filter({ hasText: fullName })
-            ).toBeVisible();
+       await test.step('Step 5: Verify employee appears in list', async () => {
+            await expect(pimPage.getEmployeeByName(fullName)).toBeVisible();
         });
 
         await test.step('Step 6: Click delete button on employee row', async () => {
             await pimPage.clickDeleteButton();
         });
 
-        await test.step('Step 7: Verify confirmation dialog appears', async () => {
-            await expect(page.getByRole('dialog')).toBeVisible();
-            await expect(page.getByText('Are you Sure?')).toBeVisible();
+         await test.step('Step 7: Verify confirmation dialog appears', async () => {
+            await expect(pimPage.confirmDeleteDialog).toBeVisible();
+            await expect(pimPage.confirmDeleteDialogTitle).toBeVisible();
         });
 
-        await test.step('Step 8: Click Confirm delete button', async () => {
-            await page.getByRole('button', { name: 'Yes, Delete' }).click();
+         await test.step('Step 8: Click Confirm delete button', async () => {
+            await pimPage.clickConfirmDelete();
         });
 
         await test.step('Step 9: Verify success message after deletion', async () => {
@@ -275,7 +273,7 @@ test.describe('PIM - Personal Information Management', () => {
         });
     });
     //TC-PIM-08: Upload profile photo (valid JPG, under 1 MB)
-    test('TC-PIM-08: Upload profile photo (valid JPG, under 1 MB) @regression @medium @bonus', async () => {
+    test('TC-PIM-08: Upload profile photo (valid JPG, under 1 MB) @medium @positive @bonus @regression', async () => {
         const { firstName, lastName, fullName } = generateEmployeeName();
         await test.step('Step 1: Navigate to PIM page', async () => {
             await leftMenu.pimMenuItem.click();
@@ -306,7 +304,7 @@ test.describe('PIM - Personal Information Management', () => {
 });
 });
 //TC-PIM-09: Upload unsupported file type as profile photo
-test('TC-PIM-09: Upload unsupported file type as profile photo @regression @medium @bonus@negative', async () => {
+test('TC-PIM-09: Upload unsupported file type as profile photo  @medium @negative @bonus @regression ', async () => {
     const { firstName, lastName } = generateEmployeeName();
     await test.step('Step 1: Navigate to PIM page', async () => {
         await leftMenu.pimMenuItem.click();
@@ -332,7 +330,7 @@ test('TC-PIM-09: Upload unsupported file type as profile photo @regression @medi
     });
 });
 // TC-PIM-10: Add emergency contact for employee
-test('TC-PIM-10: Add emergency contact for employee @regression @medium @bonus @positive', async () => {
+test('TC-PIM-10: Add emergency contact for employee  @medium @positive @bonus @regression ', async () => {
     const { firstName, lastName } = generateEmployeeName();
     await test.step('Step 1: Navigate to PIM page', async () => {
         await leftMenu.pimMenuItem.click();
@@ -348,13 +346,13 @@ test('TC-PIM-10: Add emergency contact for employee @regression @medium @bonus @
     await test.step('Step 4: Click on "Add Emergency Contact" button', async () => {
         await pimPage.clickAddEmergencyContactButton();
     });
-    await test.step('Step 5: Fill in emergency contact details', async () => {
-        await pimPage.fillEmergencyContactName('Jane Doe');
-        await pimPage.fillEmergencyContactRelationship('Sister');
-        await pimPage.fillEmergencyContactHomeTelephone('1234567890');
-        await pimPage.fillEmergencyContactMobile('0987654321');
-        await pimPage.fillEmergencyContactWorkTelephone('1122334455');
-    });
+       await test.step('Step 5: Fill in emergency contact details', async () => {
+            await pimPage.fillEmergencyContactName(constant.EMERGENCY_CONTACT.NAME);
+            await pimPage.fillEmergencyContactRelationship(constant.EMERGENCY_CONTACT.RELATIONSHIP);
+            await pimPage.fillEmergencyContactHomeTelephone(constant.EMERGENCY_CONTACT.HOME_TELEPHONE);
+            await pimPage.fillEmergencyContactMobile(constant.EMERGENCY_CONTACT.MOBILE);
+            await pimPage.fillEmergencyContactWorkTelephone(constant.EMERGENCY_CONTACT.WORK_TELEPHONE);
+        });
     await test.step('Step 6: Click on "Save" button', async () => {
         await pimPage.clickEmergencyContactSaveButton();
     });

@@ -2,12 +2,11 @@
 
 import { test as base, expect } from '@playwright/test';
 import { BasePage } from '../pages/BasePage';
-import { RegisterPage } from '../pages/RegisterPage';
 import { constant } from '../utils/constants';
 
 type Pages = {
   basePage: BasePage;
-  registerPage: RegisterPage;
+
 };
 
 export const test = base.extend<Pages>({
@@ -16,10 +15,7 @@ export const test = base.extend<Pages>({
     await use(basePage);
   },
 
-  registerPage: async ({ page }, use) => {
-    const registerPage = new RegisterPage(page);
-    await use(registerPage);
-  }
+  
 });
 
 export { expect };

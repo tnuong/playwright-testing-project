@@ -20,7 +20,7 @@ test.afterEach(async ({}, testInfo) => {
 });
 
     // TC-001 - Smoke - High - Positive - Mandatory
-    test('TC-001: Login with valid credentials @smoke @high @mandatory', async () => {
+    test('TC-001: Login with valid credentials @high @positive @mandatory @smoke', async () => {
        printLog('Executing TC-001: Login with valid credentials');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -56,7 +56,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-002 - Regression - High - Negative - Mandatory
-    test('TC-002: Login with invalid password @regression @high @mandatory', async () => {
+    test('TC-002: Login with invalid password  @high  @negative @mandatory @regression', async () => {
       printLog('Executing TC-002: Login with invalid password');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -84,7 +84,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-003 - Regression - High - Negative - Mandatory
-    test('TC-003: Login with blank username and password @regression @high @mandatory', async () => {
+    test('TC-003: Login with blank username and password @high @negative @regression  @mandatory', async () => {
          printLog('Executing TC-003: Login with blank username and password');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -113,7 +113,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-004 - Regression - Medium - Boundary - Bonus
-    test('TC-004: Login with username only (password blank) @regression @medium @bonus', async () => {
+    test('TC-004: Login with username only (password blank) @medium @boundary @regression @bonus', async () => {
        printLog('Executing TC-004: Login with username only (password blank)');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -141,7 +141,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-005 - Sanity - High - Functional - Mandatory
-    test('TC-005: Logout from the application @sanity @high @mandatory', async () => {
+    test('TC-005: Logout from the application @sanity @high @functional @mandatory', async () => {
         await test.step('Step 1: Navigate to Login Page', async () => {
             printLog('Executing TC-005: Logout from the application');
             await loginPage.goto();
@@ -191,7 +191,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-006 - Regression - Medium - Positive - Bonus
-    test('TC-006: Forgot password with registered email @regression @medium @bonus', async () => {
+    test('TC-006: Forgot password with registered email  @medium @positive @regression @bonus', async () => {
  printLog('Executing TC-006: Forgot password with registered email');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -215,7 +215,7 @@ test.afterEach(async ({}, testInfo) => {
     });
 
     // TC-007 - Regression - Medium - Negative - Bonus
-    test('TC-007: Forgot password with unregistered email @regression @medium @bonus', async () => {
+    test('TC-007: Forgot password with unregistered email @medium @negative @regression  @bonus', async () => {
        printLog('Executing TC-007: Forgot password with unregistered email');
         await test.step('Step 1: Navigate to Login Page', async () => {
             await loginPage.goto();
@@ -237,7 +237,7 @@ test.afterEach(async ({}, testInfo) => {
             await expect(page).toHaveURL(/requestPasswordResetCode/);
         });
 
-        await test.step('Step 6: Verify success message shown (OrangeHRM không phân biệt username tồn tại hay không)', async () => {
+        await test.step('Step 6: Verify success message shown )', async () => {
             await expect(loginPage.resetPasswordSuccessMessage).toBeVisible();
         });
     });
